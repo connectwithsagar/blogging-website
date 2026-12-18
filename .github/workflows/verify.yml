@@ -1,0 +1,29 @@
+name: Verify Fieldnotes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            blogging-website-backend-final-main/package-lock.json
+            blogging-website-frontend-final-main/package-lock.json
+      - name: Test API
+        working-directory: blogging-website-backend-final-main
+        run: |
+          npm ci
+          npm test
+      - name: Build frontend
+        working-directory: blogging-website-frontend-final-main
+        run: |
+          npm ci
+          npm run build
